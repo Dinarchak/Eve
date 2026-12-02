@@ -1,11 +1,11 @@
 from typing import List
-from .handlers import Handler, FileHandler, RotatingFileHandler, StreamHandler
+from eve.logger.handlers import Handler, FileHandler, RotatingFileHandler, StreamHandler
 from pathlib import Path
-from .level import Level
-from .context import RunContext
-from .entry import LogEntry
+from eve.logger.level import Level
+from eve.logger.context import RunContext
+from eve.logger.entry import LogEntry
 from datetime import datetime, timezone
-from .formatter import JSONFormatter, Formatter
+from eve.logger.formatter import JSONFormatter, Formatter
 
 
 class EveLogger:

@@ -1,8 +1,8 @@
-from .formatter import Formatter, JSONFormatter
-from .entry import LogEntry
+from eve.logger.formatter import Formatter, JSONFormatter
+from eve.logger.entry import LogEntry
 from typing import TextIO
 from pathlib import Path
-from settings import settings
+from eve.settings import settings
 import sys
 
 

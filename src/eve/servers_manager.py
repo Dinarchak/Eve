@@ -5,10 +5,8 @@ from mcp.client.session_group import StreamableHttpParameters, SseServerParamete
 
 from pydantic import BaseModel, Field, field_validator
 from typing import Annotated
-from settings import settings, MCPServerConfig
-import httpx
-import re
-import os
+from eve.settings import settings, MCPServerConfig
+from eve.logger.logger import EveLoggerFactory
 
 
 def to_ollama_tool(name: str, tool) -> dict:

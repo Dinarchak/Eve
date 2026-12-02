@@ -1,13 +1,13 @@
 from pydantic import BaseModel
 from enum import Enum
+import os
 from ollama import chat
-from servers_manager import build_group
+from eve.servers_manager import build_group
 from contextlib import AsyncExitStack
+from eve.logger import EveLoggerFactory
+from eve.settings import settings
 import asyncio
-from datetime import datetime
-from logger import EveLoggerFactory
-from pathlib import Path
-from settings import settings
+import json
 
 
 class Roles(Enum):

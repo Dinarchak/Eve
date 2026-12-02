@@ -1,4 +1,4 @@
-from .level import Level
+from eve.logger.level import Level
 from datetime import datetime
 from dataclasses import dataclass
 from typing import Any
