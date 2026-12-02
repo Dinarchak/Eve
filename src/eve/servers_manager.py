@@ -8,6 +8,8 @@ from typing import Annotated
 from eve.settings import settings, MCPServerConfig
 from eve.logger.logger import EveLoggerFactory
 
+EveLoggerFactory.setup()
+logger = EveLoggerFactory.get('Servers')
 
 def to_ollama_tool(name: str, tool) -> dict:
     return {
@@ -40,7 +42,6 @@ async def connect_server(group: ClientSessionGroup, stack: AsyncExitStack,
         )
         await group.connect_to_server(params)
     elif t == "http":
-        print("HTTP headers:", cfg.headers)
         params = StreamableHttpParameters(
             url=cfg.url,
             headers=cfg.headers,
@@ -58,8 +59,9 @@ async def build_group(stack: AsyncExitStack) -> tuple[ClientSessionGroup, AsyncE
     )
 
     for server_name, cfg in settings.mcp_servers.items():
-        print(f"Connecting {server_name} ({cfg.type})")
         await connect_server(group, stack, server_name, cfg)
+        logger.info(f"MCP сервер {server_name} подключен.")
+
 
     # tools уже с префиксами, потому что hook сработал при регистрации
     ollama_tools = [to_ollama_tool(n, t) for n, t in group.tools.items()]

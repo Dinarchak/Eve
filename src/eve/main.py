@@ -22,10 +22,14 @@ class Message(BaseModel):
 
 EveLoggerFactory.setup(
     level='info',
-    output='stdout',
+    output='file',
+    file=f'messages_history_{len(os.listdir(settings.logs_base_path)) + 1}.jsonl',
+    json_format=True,
     fmt="[{level}] {time} | {message}"
 )
-logger = EveLoggerFactory.get('Eve')
+
+logger = EveLoggerFactory.get('Messages')
+messages_written = 0  # число сообщений, что уже залогировано
 
 async def main():
 
@@ -39,6 +43,8 @@ async def main():
                 break
 
             messages.append({"role": "user", "content": user_text})
+            logger.info(json.dumps(messages[-1]))
+            messages_written = len(messages_written)
 
             for _ in range(8):                      # лимит внутреннего цикла
                 resp = chat(model="qwen2.5:7b", messages=messages, tools=tools)
@@ -64,6 +70,9 @@ async def main():
                         "tool_name": call.function.name,
                         "content": content,
                     })
+
+                    for message in messages[messages_written:]:
+                        logger.info(json.dumps(message))
             else:
                 logger.info("agent> [превышен лимит вызовов инструментов]")
 
