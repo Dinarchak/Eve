@@ -62,7 +62,7 @@ class EveLoggerFactory:
         json_format: bool = False,
         rotate: "dict | None" = None,
         run_id: "str | None" = None
-    ) -> EveLogger:
+    ):
         if output not in {"stdout", "stderr", "file", "both"}:
             raise ValueError(f"Unknown output: {output}")
         if output in {"file", "both"} and not file:
@@ -89,7 +89,6 @@ class EveLoggerFactory:
                 handlers.append(FileHandler(formatter, Path(file)))
         cls._handlers = handlers
         cls._configured = True
-        return cls.get("eve")
 
 
     @classmethod
