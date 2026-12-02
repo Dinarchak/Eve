@@ -43,10 +43,3 @@ class Speaker:
         self._stop_event.set()
         if self._thread and self._thread.is_alive():
             self._thread.join()
-
-speaker = Speaker('D:/Projects/Eve/ru_RU-irina-medium.onnx')
-
-speaker.speak("Привет, это тест Piper")           # блокирующе
-speaker.speak("Долгий текст", blocking=False)  # в фоне
-# ...пользователь заговорил:
-speaker.stop()     
