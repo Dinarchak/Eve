@@ -14,8 +14,30 @@ from typing import (
 )
 import re
 import os
+from enum import StrEnum
+import pyaudio
+from pathlib import Path
+
+class AudioFormat(StrEnum):
+    INT8 = 'int8'
+    UINT8 = 'uint8'
+    INT16 = 'int16'
+    INT24 = 'int24'
+    INT32 = 'int32'
+    FLOAT32 = 'float32'
+
 
 _ENV_VAR_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+_TO_PYAUDIO: dict[AudioFormat, int] = {
+    AudioFormat.INT8: pyaudio.paInt8,
+    AudioFormat.UINT8: pyaudio.paUInt8,
+    AudioFormat.INT16: pyaudio.paInt16,
+    AudioFormat.INT24: pyaudio.paInt24,
+    AudioFormat.INT32: pyaudio.paInt32,
+    AudioFormat.FLOAT32: pyaudio.paFloat32
+}
+
+_FROM_PYAUDIO: dict[int, AudioFormat] = {v: k for k, v in _TO_PYAUDIO.items()}
 
 def _resolve_env(value: str) -> str:
     def _sub(match: re.Match[str]) -> str:
@@ -69,6 +91,26 @@ class StdioMcpServerConfig(BaseModel):
 
 MCPServerConfig = Union[HttpMcpServerConfig, SseMcpServerConfig, StdioMcpServerConfig]
 
+class AudioSettings(BaseModel):
+    format: AudioFormat = AudioFormat.INT16
+    sample_rate: Annotated[int, Field(gt=0, le=384_000)] = 44_100
+    channels: Annotated[int, Field(ge=1, le=2)] = 1
+    chunk: Annotated[int, Field(ge=64, le=65_536)] = 1024
+    record_seconds: Annotated[float, Field(gt=0, le=600)] = 5.0
+    output: Path = Path("output.wav")
+
+    @field_validator("chunk")
+    @classmethod
+    def _power_of_two(cls, v: int) -> int:
+        if v & (v - 1):
+            raise ValueError("chunk должен быть степенью двойки")
+        return v
+
+    @property
+    def pyaudio_format(self) -> int:
+        return _TO_PYAUDIO[self.format]
+
+
 class MCPSettings(BaseSettings):
     model_config = SettingsConfigDict(
         json_file="./eve_config.json",
@@ -81,6 +123,7 @@ class MCPSettings(BaseSettings):
     )
 
     logs_base_path: str
+    audio: AudioSettings = Field(default_factory=AudioSettings)
 
     @classmethod
     def settings_customise_sources(
