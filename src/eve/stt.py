@@ -67,8 +67,3 @@ def transcribe(audio, language: str = "ru-RU") -> str:
         raise TypeError(f"Неподдерживаемый тип аудио: {type(audio)!r}")
 
     return r.recognize_google(audio_data, language=language)
-
-
-if __name__ == "__main__":
-    wav_path = record_wav()          # записали 5 секунд
-    print(transcribe(wav_path))      # распознали
