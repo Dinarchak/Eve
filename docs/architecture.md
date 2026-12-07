@@ -1,4 +1,5 @@
-flowchart TB
+```mermiad 
+    flowchart TB
     subgraph F["🌐 FRAMEWORKS & DRIVERS — самый нестабильный слой"]
         direction LR
         SD[sounddevice]
@@ -69,3 +70,4 @@ flowchart TB
     LOGA --> LOG
     CYCLE --> OLL
     SM --> MCP
+```mermaid
