@@ -95,7 +95,6 @@ async def main():
                 if rec.AcceptWaveform(data):
                     # настала тишина
                     text = json.loads(rec.Result()).get('text', '').strip()  # взяли текст
-                    wake_in_current_phrase = False
 
                     if state == States.IDLE:
                         if text and is_contain_wakeword(text):
