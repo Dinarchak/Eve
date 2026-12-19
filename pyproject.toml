@@ -6,9 +6,11 @@ readme = "README.md"
 authors = [
     { name = "Dinarchak", email = "jjustdinar@gmail.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 dependencies = [
+    "matplotlib>=3.11.2",
     "mcp[cli]>=2.3.0",
+    "numpy>=2.5.5",
     "ollama>=0.6.3",
     "piper-tts>=1.8.0",
     "pyaudio>=0.2.14",
@@ -16,6 +18,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "sounddevice>=0.5.6",
     "speechrecognition>=3.18.0",
+    "vosk>=0.3.45",
 ]
 
 [project.scripts]
